@@ -18,7 +18,8 @@ return new class extends Migration
             $table->text('text');
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade')->onUpdate('cascade');
             $table->foreign('community_id')->references('id')->on('communities')->onDelete('cascade')->onUpdate('cascade');
-            $table->foreign(['user_id', 'community_id'], 'mem_in_com')->references(['user_id', 'community_id'])->on('communities_members')->onDelete('cascade')->onUpdate('cascade');
+            $table->foreign(['user_id', 'community_id'], 'mem_in_com')->references(['user_id', 'community_id'])->
+            on('communities_members')->onDelete('cascade')->onUpdate('cascade');
         });
     }
 
