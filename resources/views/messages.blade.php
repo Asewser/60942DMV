@@ -14,6 +14,7 @@
             <td>Текст</td>
             <td>Приватность</td>
             <td>Время</td>  
+            <td>Дейстия</td>
         </thead>
     @foreach($messages as $message)
         <tr>
@@ -23,6 +24,9 @@
             <td>{{$message->text}}</td>
             <td>{{$message->private}}</td>
             <td>{{$message->time}}</td>  
+            <td><a href="{{ url('message/destroy/'.$message->id)}}">Удалить</a>
+                <a href="{{ url('message/edit/'.$message->id)}}">Редактировать</a>
+            </td>
         </tr>
     @endforeach
     </table>

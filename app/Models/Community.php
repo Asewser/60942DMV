@@ -10,7 +10,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 class Community extends Model
 {
     use HasFactory;
-
+    protected $fillable = ['name'];
+    public $timestamps = false;
     public function posts(): HasMany
     {
         return $this->hasMany(Community_post::class);   

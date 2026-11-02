@@ -22,7 +22,9 @@ class UserController extends Controller
      */
     public function create()
     {
-        //
+        return view('user_create', [
+        ]);
+
     }
 
     /**
@@ -30,7 +32,16 @@ class UserController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|string|max:255',
+            'password' => 'required|string|max:255',
+        ]);
+
+        $user = new User($validated);
+        $user->save();
+        return redirect('/users');
+
     }
 
     /**
@@ -48,7 +59,9 @@ class UserController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        return view('user_edit', [
+            'user' => User::all()->where('id', $id)->first()
+        ]);
     }
 
     /**
@@ -56,7 +69,18 @@ class UserController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|string|max:255',
+            'password' => 'required|string|max:255',
+        ]);
+        $user = User::all()->where('id', $id)->first();
+        $user->name = $validated['name'];
+        $user->email = $validated['email'];
+        $user->password = $validated['password'];
+        $user->save();
+        return redirect('/users');
+
     }
 
     /**
@@ -64,6 +88,7 @@ class UserController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        User::destroy($id);
+        return redirect('/users');
     }
 }

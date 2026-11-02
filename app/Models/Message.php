@@ -9,6 +9,15 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Message extends Model
 {
+    protected $fillable = [
+        'from_id', 
+        'to_id', 
+        'text', 
+        'private', 
+        'time'
+    ];
+    public $timestamps = false;
+
     use HasFactory;
 
     public function from(): BelongsTo
