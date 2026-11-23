@@ -10,10 +10,11 @@ class UserController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
+        $perpage = $request->perpage ?? 2;
         return view('users', [
-            'users' => User::all()
+            'users' => User::paginate($perpage)->withQueryString()
         ]);
     }
 
