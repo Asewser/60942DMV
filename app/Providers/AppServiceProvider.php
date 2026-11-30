@@ -4,6 +4,8 @@ namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\Gate;
+use App\Models\User;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -21,5 +23,13 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Paginator::defaultView('pagination::bootstrap-5');
+
+        Gate::define('edit-user', function (User $me, User $user){
+            return $me->is_admin || $me->is($user);
+        });
+
+        Gate::define('destroy-user', function (User $me, User $user){
+            return $me->is_admin || $me->is($user);
+        });
     }
 }

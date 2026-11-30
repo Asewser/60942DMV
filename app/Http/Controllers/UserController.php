@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\User;
+use Illuminate\Support\Facades\Gate;
+
 
 class UserController extends Controller
 {
@@ -60,6 +62,11 @@ class UserController extends Controller
      */
     public function edit(string $id)
     {
+        if (! Gate::allows('edit-user', User::all()->where('id', $id)->first()))
+            {
+                return redirect('/error')->with('message',
+                    'У вас нет разрешения на редактирование пользователя ' . $id);
+            }
         return view('user_edit', [
             'user' => User::all()->where('id', $id)->first()
         ]);
@@ -89,6 +96,12 @@ class UserController extends Controller
      */
     public function destroy(string $id)
     {
+        if (! Gate::allows('edit-user', User::all()->where('id', $id)->first()))
+            {
+                return redirect('/error')->with('message',
+                    'У вас нет разрешения на удаление пользователя ' . $id);
+            }
+
         User::destroy($id);
         return redirect('/users');
     }
