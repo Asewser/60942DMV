@@ -85,13 +85,15 @@
     </nav>
 @endif
 @if ($paginator->total() > 0)
-    Элементов станицы:
-    <form method="get" action={{ url('users') }}>
-        <select name="perpage">
-            <option value="2" @if($paginator->perPage() == 2) selected @endif>2</option>
-            <option value="3" @if($paginator->perPage() == 3) selected @endif>3</option>
-            <option value="4" @if($paginator->perPage() == 4) selected @endif>4</option>
+    <form method="get" action="{{ url('users') }}" class="d-flex align-items-center gap-2 mt-3">
+        <label for="perpage" class="form-label mb-0 text-nowrap">Элементов страницы:</label>
+        
+        <select name="perpage" id="perpage" class="form-select form-select-sm w-auto">
+            <option value="2" @selected($paginator->perPage() == 2)>2</option>
+            <option value="3" @selected($paginator->perPage() == 3)>3</option>
+            <option value="4" @selected($paginator->perPage() == 4)>4</option>
         </select>
-        <input type="submit" value="Изменить">
+
+        <button type="submit" class="btn btn-primary btn-sm">Изменить</button>
     </form>
 @endif
